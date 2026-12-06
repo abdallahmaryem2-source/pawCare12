@@ -9,25 +9,25 @@ class ShareService {
 
   /// Partage le profil d'un animal à adopter via la feuille de partage système.
   static Future<void> shareAnimal(Animal animal) async {
-    final message =
-        'Découvrez ${animal.name} sur PawCare !\n'
+    final message = 'Découvrez ${animal.name} sur PawCare !\n'
         '${animal.breed} (${animal.age}, ${animal.gender})\n'
         'Refuge : ${animal.location}\n'
         'Santé : ${animal.healthStatus}\n\n'
         'Every pet deserves a home. #PawCare #Adoption';
-    await Share.share(message, subject: 'Adoption PawCare : ${animal.name}');
+    await SharePlus.instance.share(ShareParams(
+        text: message, subject: 'Adoption PawCare : ${animal.name}'));
   }
 
   /// Partage un signalement d'animal perdu ou trouvé.
   static Future<void> shareLostPet(LostPet pet) async {
     final badge = pet.type == 'Lost' ? 'ANIMAL PERDU' : 'ANIMAL TROUVÉ';
-    final message =
-        '[$badge - PawCare]\n'
+    final message = '[$badge - PawCare]\n'
         'Nom / Description : ${pet.name}\n'
         'Espèce : ${pet.species}\n'
         'Secteur : ${pet.location}\n'
         'Détails : ${pet.description}\n'
         'Contact : ${pet.contactPhone}';
-    await Share.share(message, subject: '$badge : ${pet.name}');
+    await SharePlus.instance
+        .share(ShareParams(text: message, subject: '$badge : ${pet.name}'));
   }
 }
