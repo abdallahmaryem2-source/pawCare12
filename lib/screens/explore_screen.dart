@@ -5,6 +5,7 @@ import '../services/animal_service.dart';
 import '../services/map_service.dart';
 import '../services/share_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/page_intro.dart';
 import '../animal_card.dart';
 import '../animal_details_screen.dart';
 
@@ -127,7 +128,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.map_outlined, color: AppTheme.sageGreen),
+              leading: const Icon(
+                Icons.map_outlined,
+                color: AppTheme.sageGreen,
+              ),
               title: const Text('Localiser le refuge sur Google Maps'),
               onTap: () {
                 Navigator.pop(context);
@@ -163,11 +167,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      'Explorer les animaux',
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w800,
+                    const Expanded(
+                      child: PageIntro(
+                        eyebrow: 'Adoption responsable',
+                        title: 'Explorer les animaux',
+                        subtitle: 'Trouvez le compagnon qui vous correspond.',
                       ),
                     ),
                     Text(
@@ -255,7 +259,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         Padding(
                           padding: const EdgeInsets.only(right: 6),
                           child: ChoiceChip(
-                            label: Text(age, style: const TextStyle(fontSize: 12)),
+                            label: Text(
+                              age,
+                              style: const TextStyle(fontSize: 12),
+                            ),
                             selected: _selectedAgeGroup == age,
                             onSelected: (_) {
                               setState(() => _selectedAgeGroup = age);
@@ -331,7 +338,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   )
                 : LayoutBuilder(
                     builder: (context, constraints) {
-                      final crossAxisCount = constraints.maxWidth >= 700 ? 3 : 2;
+                      final crossAxisCount = constraints.maxWidth >= 700
+                          ? 3
+                          : 2;
                       return GridView.builder(
                         padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

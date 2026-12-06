@@ -4,6 +4,8 @@ import '../models/animal.dart';
 import '../services/animal_service.dart';
 import '../services/map_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/page_intro.dart';
+import '../utils/form_validators.dart';
 import '../animal_details_screen.dart';
 
 /// 06 — Profile Screen : profil, demandes d'adoption, favoris, signalements et thème.
@@ -21,62 +23,75 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   void _openEditProfileDialog() {
     final user = widget.animalService.user;
+    final formKey = GlobalKey<FormState>();
     final nameController = TextEditingController(text: user.name);
     final emailController = TextEditingController(text: user.email);
     final phoneController = TextEditingController(text: user.phone);
 
     showDialog<void>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (dialogContext) => AlertDialog(
         title: const Text('Modifier mes informations'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: nameController,
-              decoration: const InputDecoration(labelText: 'Nom complet'),
+        content: Form(
+          key: formKey,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextFormField(
+                  controller: nameController,
+                  textCapitalization: TextCapitalization.words,
+                  decoration: const InputDecoration(labelText: 'Nom complet'),
+                  validator: (value) => FormValidators.requiredText(
+                    value,
+                    label: 'Le nom complet',
+                    minLength: 3,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                TextFormField(
+                  controller: emailController,
+                  keyboardType: TextInputType.emailAddress,
+                  decoration: const InputDecoration(labelText: 'Email'),
+                  validator: FormValidators.email,
+                ),
+                const SizedBox(height: 10),
+                TextFormField(
+                  controller: phoneController,
+                  keyboardType: TextInputType.phone,
+                  decoration: const InputDecoration(labelText: 'Téléphone'),
+                  validator: FormValidators.phone,
+                ),
+              ],
             ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: emailController,
-              keyboardType: TextInputType.emailAddress,
-              decoration: const InputDecoration(labelText: 'Email'),
-            ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: phoneController,
-              keyboardType: TextInputType.phone,
-              decoration: const InputDecoration(labelText: 'Téléphone'),
-            ),
-          ],
+          ),
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.pop(dialogContext),
             child: const Text('Annuler'),
           ),
-          ElevatedButton(
+          FilledButton(
             onPressed: () async {
+              if (!formKey.currentState!.validate()) return;
               await widget.animalService.updateUser(
                 user.copyWith(
-                  name: nameController.text.trim().isEmpty
-                      ? user.name
-                      : nameController.text.trim(),
-                  email: emailController.text.trim().isEmpty
-                      ? user.email
-                      : emailController.text.trim(),
-                  phone: phoneController.text.trim().isEmpty
-                      ? user.phone
-                      : phoneController.text.trim(),
+                  name: nameController.text.trim(),
+                  email: emailController.text.trim(),
+                  phone: phoneController.text.trim(),
                 ),
               );
-              if (context.mounted) Navigator.pop(context);
+              if (dialogContext.mounted) Navigator.pop(dialogContext);
             },
             child: const Text('Enregistrer'),
           ),
         ],
       ),
-    );
+    ).whenComplete(() {
+      nameController.dispose();
+      emailController.dispose();
+      phoneController.dispose();
+    });
   }
 
   void _openAnimal(Animal animal) {
@@ -102,9 +117,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         children: [
-          const Text(
-            'Mon Profil',
-            style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+          const PageIntro(
+            eyebrow: 'Votre espace',
+            title: 'Mon Profil',
+            subtitle: 'Vos demandes, favoris et préférences.',
           ),
           const SizedBox(height: 12),
 
@@ -227,17 +243,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           width: 52,
                           height: 52,
                           fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) =>
-                              const Icon(Icons.pets),
+                          errorBuilder: (_, __, ___) => const Icon(Icons.pets),
                         ),
                       ),
                       title: Text(
                         'Demande pour ${req.animalName}',
                         style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
-                      subtitle: Text(
-                        '${req.housingType} • ${req.experience}',
-                      ),
+                      subtitle: Text('${req.housingType} • ${req.experience}'),
                       trailing: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 10,
@@ -280,7 +293,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         color: AppTheme.terracotta,
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: const Icon(Icons.delete_outline, color: Colors.white),
+                      child: const Icon(
+                        Icons.delete_outline,
+                        color: Colors.white,
+                      ),
                     ),
                     onDismissed: (_) {
                       widget.animalService.toggleFavorite(animal.id);
@@ -291,8 +307,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             content: Text('${animal.name} retiré des favoris'),
                             action: SnackBarAction(
                               label: 'Annuler',
-                              onPressed: () =>
-                                  widget.animalService.toggleFavorite(animal.id),
+                              onPressed: () => widget.animalService
+                                  .toggleFavorite(animal.id),
                             ),
                           ),
                         );
@@ -341,17 +357,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         color: AppTheme.terracotta,
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: const Icon(Icons.delete_outline, color: Colors.white),
+                      child: const Icon(
+                        Icons.delete_outline,
+                        color: Colors.white,
+                      ),
                     ),
                     onDismissed: (_) async {
-                      final removed =
-                          await widget.animalService.removeLostPet(pet.id);
+                      final removed = await widget.animalService.removeLostPet(
+                        pet.id,
+                      );
                       if (removed != null && context.mounted) {
                         ScaffoldMessenger.of(context)
                           ..hideCurrentSnackBar()
                           ..showSnackBar(
                             SnackBar(
-                              content: Text('Signalement "${pet.name}" supprimé'),
+                              content: Text(
+                                'Signalement "${pet.name}" supprimé',
+                              ),
                               action: SnackBarAction(
                                 label: 'Annuler',
                                 onPressed: () =>

@@ -70,13 +70,15 @@ class AdoptionRequest {
       id: json['id'] as String,
       animalId: json['animalId'] as String,
       animalName: (json['animalName'] as String?) ?? 'Animal',
-      animalImage: (json['animalImage'] as String?) ?? 'assets/images/dog_milo.png',
+      animalImage:
+          (json['animalImage'] as String?) ?? 'assets/images/dog_milo.png',
       fullName: json['fullName'] as String,
       phone: json['phone'] as String,
       housingType: json['housingType'] as String,
       experience: json['experience'] as String,
       status: json['status'] as String,
-      createdAt: DateTime.tryParse((json['createdAt'] as String?) ?? '') ??
+      createdAt:
+          DateTime.tryParse((json['createdAt'] as String?) ?? '') ??
           DateTime.now(),
     );
   }

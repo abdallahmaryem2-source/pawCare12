@@ -61,10 +61,11 @@ class AnimalCard extends StatelessWidget {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: (isDark
-                                ? AppTheme.darkBackground
-                                : AppTheme.warmSurface)
-                            .withValues(alpha: 0.88),
+                        color:
+                            (isDark
+                                    ? AppTheme.darkBackground
+                                    : AppTheme.warmSurface)
+                                .withValues(alpha: 0.88),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(

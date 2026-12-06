@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Barre de navigation inférieure principale (StatelessWidget).
+/// Barre de navigation principale pour les cinq espaces PawCare.
 class BottomNavBar extends StatelessWidget {
   const BottomNavBar({
     super.key,
@@ -10,12 +10,14 @@ class BottomNavBar extends StatelessWidget {
     required this.onTap,
     required this.favoritesCount,
     required this.lostFoundCount,
+    required this.veterinarianFavoritesCount,
   });
 
   final int currentIndex;
   final ValueChanged<int> onTap;
   final int favoritesCount;
   final int lostFoundCount;
+  final int veterinarianFavoritesCount;
 
   @override
   Widget build(BuildContext context) {
@@ -32,10 +34,26 @@ class BottomNavBar extends StatelessWidget {
           selectedIcon: Icon(Icons.home, color: AppTheme.deepBrown),
           label: 'Home',
         ),
-        const NavigationDestination(
-          icon: Icon(Icons.pets_outlined),
-          selectedIcon: Icon(Icons.pets, color: AppTheme.deepBrown),
+        NavigationDestination(
+          icon: Badge(
+            isLabelVisible: favoritesCount > 0,
+            label: Text('$favoritesCount'),
+            child: const Icon(Icons.pets_outlined),
+          ),
+          selectedIcon: const Icon(Icons.pets, color: AppTheme.deepBrown),
           label: 'Explore',
+        ),
+        NavigationDestination(
+          icon: Badge(
+            isLabelVisible: veterinarianFavoritesCount > 0,
+            label: Text('$veterinarianFavoritesCount'),
+            child: const Icon(Icons.medical_services_outlined),
+          ),
+          selectedIcon: const Icon(
+            Icons.medical_services,
+            color: AppTheme.deepBrown,
+          ),
+          label: 'Vétos',
         ),
         NavigationDestination(
           icon: Badge(
@@ -47,14 +65,9 @@ class BottomNavBar extends StatelessWidget {
           selectedIcon: const Icon(Icons.campaign, color: AppTheme.deepBrown),
           label: 'Lost & Found',
         ),
-        NavigationDestination(
-          icon: Badge(
-            isLabelVisible: favoritesCount > 0,
-            label: Text('$favoritesCount'),
-            backgroundColor: AppTheme.sageGreen,
-            child: const Icon(Icons.person_outline),
-          ),
-          selectedIcon: const Icon(Icons.person, color: AppTheme.deepBrown),
+        const NavigationDestination(
+          icon: Icon(Icons.person_outline),
+          selectedIcon: Icon(Icons.person, color: AppTheme.deepBrown),
           label: 'Profile',
         ),
       ],

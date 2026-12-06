@@ -15,11 +15,13 @@ class HomeScreen extends StatefulWidget {
     required this.animalService,
     required this.onNavigateToExplore,
     required this.onNavigateToLostFound,
+    required this.onNavigateToVeterinarians,
   });
 
   final AnimalService animalService;
   final void Function({String? category, String? query}) onNavigateToExplore;
   final VoidCallback onNavigateToLostFound;
+  final VoidCallback onNavigateToVeterinarians;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -295,6 +297,25 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(
+              onTap: widget.onNavigateToVeterinarians,
+              leading: CircleAvatar(
+                backgroundColor: AppTheme.softSage,
+                child: Icon(
+                  Icons.medical_services_outlined,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              ),
+              title: const Text(
+                'Un vétérinaire près de vous',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: const Text('Rechercher par ville et spécialité'),
+              trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+            ),
+          ),
           const SizedBox(height: 20),
 
           // Catégories : Dogs, Cats, Others
@@ -362,9 +383,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
               ),
               TextButton(
-                onPressed: () => widget.onNavigateToExplore(
-                  category: _selectedCategory,
-                ),
+                onPressed: () =>
+                    widget.onNavigateToExplore(category: _selectedCategory),
                 child: const Text('Filtrer'),
               ),
             ],

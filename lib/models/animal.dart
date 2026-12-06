@@ -95,7 +95,8 @@ class Animal {
       ageGroup: (json['ageGroup'] as String?) ?? 'Adulte',
       gender: json['gender'] as String,
       description: json['description'] as String,
-      healthStatus: (json['healthStatus'] as String?) ??
+      healthStatus:
+          (json['healthStatus'] as String?) ??
           'Vacciné, identifié par puce et suivi vétérinaire à jour.',
       image: json['image'] as String,
       location: json['location'] as String,

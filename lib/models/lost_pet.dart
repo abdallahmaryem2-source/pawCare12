@@ -70,7 +70,8 @@ class LostPet {
       type: json['type'] as String,
       image: json['image'] as String,
       contactPhone: (json['contactPhone'] as String?) ?? '+33 6 12 34 56 78',
-      reportedAt: DateTime.tryParse((json['reportedAt'] as String?) ?? '') ??
+      reportedAt:
+          DateTime.tryParse((json['reportedAt'] as String?) ?? '') ??
           DateTime.now(),
     );
   }

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
@@ -22,8 +21,7 @@ class CategoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark =
-        Theme.of(context).brightness == Brightness.dark;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     final bgColor = isSelected
         ? AppTheme.sageGreen
@@ -31,9 +29,7 @@ class CategoryCard extends StatelessWidget {
 
     final fgColor = isSelected
         ? Colors.white
-        : (isDark
-        ? const Color(0xFFF3ECE4)
-        : AppTheme.deepBrown);
+        : (isDark ? const Color(0xFFF3ECE4) : AppTheme.deepBrown);
 
     return Material(
       color: bgColor,
@@ -43,18 +39,13 @@ class CategoryCard extends StatelessWidget {
         onTap: onTap,
         child: Container(
           width: 108,
-          padding: const EdgeInsets.symmetric(
-            horizontal: 8,
-            vertical: 6,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
               color: isSelected
                   ? AppTheme.sageGreen
-                  : (isDark
-                  ? AppTheme.darkCard
-                  : AppTheme.beigeCard),
+                  : (isDark ? AppTheme.darkCard : AppTheme.beigeCard),
             ),
           ),
           child: Column(
@@ -71,9 +62,7 @@ class CategoryCard extends StatelessWidget {
                 ),
                 child: Icon(
                   icon,
-                  color: isSelected
-                      ? Colors.white
-                      : AppTheme.warmBrown,
+                  color: isSelected ? Colors.white : AppTheme.warmBrown,
                   size: 22,
                 ),
               ),

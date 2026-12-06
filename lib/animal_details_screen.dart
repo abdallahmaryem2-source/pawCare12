@@ -122,10 +122,9 @@ class _AnimalDetailsScreenState extends State<AnimalDetailsScreen> {
                 leading: Padding(
                   padding: const EdgeInsets.all(8),
                   child: CircleAvatar(
-                    backgroundColor: Theme.of(context)
-                        .colorScheme
-                        .surface
-                        .withValues(alpha: 0.9),
+                    backgroundColor: Theme.of(
+                      context,
+                    ).colorScheme.surface.withValues(alpha: 0.9),
                     child: IconButton(
                       icon: const Icon(Icons.arrow_back),
                       onPressed: () => Navigator.pop(context),
@@ -136,10 +135,9 @@ class _AnimalDetailsScreenState extends State<AnimalDetailsScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     child: CircleAvatar(
-                      backgroundColor: Theme.of(context)
-                          .colorScheme
-                          .surface
-                          .withValues(alpha: 0.9),
+                      backgroundColor: Theme.of(
+                        context,
+                      ).colorScheme.surface.withValues(alpha: 0.9),
                       child: IconButton(
                         icon: const Icon(Icons.share_outlined),
                         onPressed: () => ShareService.shareAnimal(liveAnimal),
@@ -236,9 +234,7 @@ class _AnimalDetailsScreenState extends State<AnimalDetailsScreen> {
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
-                              liveAnimal.isAvailable
-                                  ? 'Disponible'
-                                  : 'Adopté',
+                              liveAnimal.isAvailable ? 'Disponible' : 'Adopté',
                               style: const TextStyle(
                                 color: AppTheme.deepBrown,
                                 fontWeight: FontWeight.w700,
@@ -419,8 +415,9 @@ class _AnimalDetailsScreenState extends State<AnimalDetailsScreen> {
                 color: Theme.of(context).colorScheme.surface,
                 border: Border(
                   top: BorderSide(
-                    color:
-                        Theme.of(context).dividerColor.withValues(alpha: 0.25),
+                    color: Theme.of(
+                      context,
+                    ).dividerColor.withValues(alpha: 0.25),
                   ),
                 ),
               ),

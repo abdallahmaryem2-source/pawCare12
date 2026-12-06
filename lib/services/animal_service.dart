@@ -94,8 +94,10 @@ class AnimalService extends ChangeNotifier {
 
     try {
       final prefs = await SharedPreferences.getInstance();
-      final favIds =
-          _animals.where((a) => a.isFavorite).map((a) => a.id).toList();
+      final favIds = _animals
+          .where((a) => a.isFavorite)
+          .map((a) => a.id)
+          .toList();
       await prefs.setStringList(_favoritesKey, favIds);
     } catch (_) {}
 
@@ -167,7 +169,7 @@ class AnimalService extends ChangeNotifier {
     name: 'Lina Benali',
     email: 'lina.benali@pawcare.org',
     phone: '+33 6 45 82 19 30',
-    profileImage: 'assets/images/user_avatar.png',
+    profileImage: 'assets/images/pawcarehome.png',
   );
 
   static final List<Animal> _initialAnimals = [
