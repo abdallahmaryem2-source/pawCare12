@@ -259,11 +259,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(18),
                     child: Image.asset(
-                      'assets/images/pawcarehome.png',
-                      height: 145,
+                      'assets/images/pawcare_home_hero.png',
+                      height: 180,
                       fit: BoxFit.cover,
+                      alignment: Alignment.topCenter,
                       errorBuilder: (_, __, ___) => Container(
-                        height: 145,
+                        height: 180,
                         color: AppTheme.warmSurface,
                         child: const Icon(
                           Icons.pets,

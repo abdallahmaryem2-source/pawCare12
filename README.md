@@ -1,42 +1,42 @@
-# PawCare — Adoption & Protection Animale
+# PawCare — Adoption & protection animale
 
-> *Every pet deserves a home. Give them a new life. Discover our lovely pets.*
+PawCare est une application Flutter de démonstration pour l’adoption, les signalements perdus/trouvés et l’annuaire vétérinaire.
 
-**PawCare** est une application mobile Flutter dédiée à l'adoption, à la protection et au bien-être des animaux. Sa particularité est de réunir dans une seule interface l'adoption responsable en refuge et le signalement géolocalisé d'animaux perdus ou trouvés.
+## Fonctionnalités
 
-## Fonctionnalités principales
-- **01 — Home Screen** : message de bienvenue, bannière PawCare, barre de recherche, catégories (`All`, `Dogs`, `Cats`, `Others`), animaux recommandés et accès rapide aux signalements.
-- **02 — Explore Screen** : grille responsive (`GridView.builder`), recherche par nom/race/ville, filtres par espèce, tranche d'âge, sexe et favoris.
-- **03 — Animal Details Screen** : photo plein format avec double-appui favori, race, âge, sexe, état de santé, coordonnées du refuge (Google Maps & appel), partage et bouton **Adopt Now**.
-- **04 — Adoption Form Screen** : formulaire validé avec `TextField`, `RadioListTile` (logement et expérience), `CheckboxListTile` d'engagement et soumission persistée.
-- **05 — Lost & Found Screen** : signalement d'animal **Perdu** (`Lost`) ou **Trouvé** (`Found`), filtres, ouverture de la localisation sur Google Maps et partage d'alerte.
-- **06 — Profile Screen** : édition du profil, suivi des demandes d'adoption, favoris et signalements avec suppression par balayage (`Dismissible`), et bascule thème clair/sombre.
+- Accueil, recherche, catégories et recommandations.
+- Catalogue, filtres, fiches et demandes d’adoption.
+- Signalements, partage et localisation.
+- Annuaire vétérinaire, profils, recherche, ville/spécialité, favoris, fiches locales et demandes de rendez-vous.
+- Profil, données locales et thèmes clair/sombre.
 
-## Architecture du projet
-```text
-pawcare/
-├── assets/
-│   ├── icons/
-│   └── images/
-├── docs/
-│   ├── cahier_des_charges.md
-│   └── rapport_integration_ia.md
-├── lib/
-│   ├── main.dart
-│   ├── models/
-│   ├── screens/
-│   ├── services/
-│   ├── theme/
-│   └── widgets/
-├── test/
-│   └── widget_test.dart
-└── pubspec.yaml
-```
+## Architecture
 
-## Lancement du projet
-```bash
+- lib/models/ — objets et conversion JSON.
+- lib/screens/ — pages.
+- lib/services/ — état, persistance et intégrations.
+- lib/widgets/ — composants réutilisables.
+- lib/theme/ — thèmes.
+- lib/utils/ — validateurs.
+- assets/images/ — images.
+- test/ — test widget.
+
+shared_preferences conserve certaines données localement. url_launcher ouvre Maps et le composeur; share_plus utilise le partage natif. Il n’y a pas de backend PawCare et les demandes ne sont pas envoyées à des tiers.
+
+## Lancer et vérifier
+
+~~~bash
 flutter pub get
 flutter analyze
 flutter test
 flutter run
-```
+~~~
+
+## Livrables
+
+- Cahier des charges : docs/Cahier_des_charges.md
+- Rapport IA : docs/Rapport_integration_IA.md
+- Rapport de présentation et captures : docs/Rapport_presentation.md
+- Dépôt prévu : https://github.com/abdallahmaryem2-source/pawCare12
+
+Avant remise, inscrire les membres et leur répartition réelle des tâches. La visibilité publique du dépôt reste à vérifier : une requête Web non authentifiée a retourné HTTP 404.
