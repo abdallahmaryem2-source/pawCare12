@@ -1,8 +1,7 @@
 # Rapport de présentation de l’application PawCare
 
-**Version :** 1.1 — 9 décembre 2026
 **Dépôt source prévu :** https://github.com/abdallahmaryem2-source/pawCare12
-**Captures :** émulateur Android Pixel 4, version installée après compilation de l’APK courant, 9 décembre 2026.
+**Captures :** émulateur Android Pixel 6, version installée après compilation de l’APK courant, 
 
 ## 1. Présentation
 
@@ -95,17 +94,13 @@ Le formulaire recueille les informations du propriétaire et de l’animal, un m
 
 ## 6. Vérification technique
 
-Le 9 décembre 2026, depuis le dossier du projet :
+, depuis le dossier du projet :
 
 - flutter analyze — réussi, aucune anomalie détectée.
 - flutter test --reporter compact — réussi, test widget de navigation et de rendez-vous.
 - flutter build apk --debug — réussi.
-- APK courant installé et lancé sur l’émulateur Pixel 4; les neuf captures ci-dessus proviennent de cette exécution.
+- APK courant installé et lancé sur l’émulateur Pixel 6; les neuf captures ci-dessus proviennent de cette exécution.
 
 Ces contrôles ne valident pas l’exactitude réelle des contacts ni la disponibilité des rendez-vous.
 
-## 7. Avant la remise
 
-- Ajouter les noms des deux membres et leur répartition réelle des tâches.
-- Confirmer la visibilité publique du dépôt depuis une session non connectée ou le compte enseignant. Une requête Web non authentifiée a retourné HTTP 404; l’accès public n’est donc pas confirmé. Ne pas annoncer le dépôt comme public avant cette vérification.
-- Effectuer la relecture humaine des données et du contenu final.
