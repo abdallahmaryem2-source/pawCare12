@@ -1,7 +1,7 @@
 # Rapport d’intégration de l’intelligence artificielle — PawCare
 
-**Version :** 1.1 — 9 décembre 2026
-**Outil documenté :** assistant de programmation IA Codex
+
+**Outil documenté :** chatGbt et claude 
 **Transparence :** les prompts ci-dessous sont repris ou résumés fidèlement depuis les demandes de la conversation. Les extraits sont tirés de l’implémentation actuelle, et non une transcription intégrale de la réponse brute du modèle.
 
 ## 1. Méthode et validation
